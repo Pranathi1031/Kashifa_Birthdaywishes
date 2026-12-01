@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday, Kashu! 💗</title>
+<style>
+:root{--pink:#ff8fab;--rose:#fb6f92;--cream:#fff8f4;--dark:#5b2740;--lilac:#cdb4db}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Trebuchet MS',Arial,sans-serif;color:var(--dark);background:linear-gradient(140deg,#ffe5ec,#fff3f8 48%,#f3e8ff);min-height:100vh;overflow-x:hidden}
+button{border:0;border-radius:999px;background:linear-gradient(90deg,#ff8fab,#fb6f92);color:white;padding:14px 22px;font-size:1rem;font-weight:800;box-shadow:0 8px 18px #e98ca633;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:saturate(1.1)}
+button:active{transform:scale(.97)}
+.page{display:none;min-height:100vh;padding:28px 16px;align-items:center;justify-content:center;position:relative}
+.page.active{display:flex}
+.card{width:min(100%,800px);padding:clamp(20px,4vw,38px);border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #a55d7830;border:1px solid #fff;position:relative;z-index:2;text-align:center}
+h1,h2{margin:.25em 0;color:#d94f78}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.05}
+h2{font-size:clamp(1.5rem,5vw,2.6rem)}
+p{line-height:1.7}
+.sub{font-size:1.05rem}
+.digits{display:flex;gap:10px;justify-content:center;margin:18px auto}
+.digits input{width:55px;height:60px;border:2px solid #ffc1d1;border-radius:14px;text-align:center;font-size:1.7rem;font-weight:800;color:#bd4266;background:#fff7fa}
+#unlockMsg{min-height:24px;color:#d94f78;font-weight:700}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto;max-width:620px}
+.photo-row img,.letter-photo{width:100%;object-fit:cover;border-radius:20px;box-shadow:0 8px 24px #8c456522}
+.photo-row img{height:clamp(170px,45vw,290px)}
+.photo-row img:first-child{object-position:center 25%}
+.photo-row img:nth-child(2){object-position:center 30%}
+.heart{position:absolute;color:#ff8fab;opacity:.45;animation:float 6s ease-in-out infinite;font-size:24px;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-25px) rotate(8deg)}}
+.wrong-box{max-width:480px;margin:auto}
+.girls{font-size:4rem;display:flex;justify-content:center;gap:14px;margin:20px 0;animation:wiggle 1.8s infinite ease-in-out}
+.girls span:first-child{animation:bob 1.4s infinite}.girls span:last-child{animation:bob 1.7s infinite reverse}
+@keyframes bob{50%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes wiggle{50%{transform:rotate(2deg)}}
+.note{font-family:Georgia,serif;text-align:left;white-space:pre-line;background:#fff8fb;border:1px dashed #ff9ab6;border-radius:22px;padding:clamp(18px,4vw,32px);line-height:1.85;font-size:clamp(.98rem,2.6vw,1.1rem)}
+.note .sign{font-weight:bold;color:#d94f78}
+.letter-photo{max-height:420px;margin:20px 0;object-position:center}
+.music-btn{position:fixed;right:12px;top:12px;z-index:10;padding:10px 14px;font-size:.9rem}
+#cakePage{overflow:hidden}
+
+.cake-wrap{position:relative;margin:24px auto 8px;height:320px;width:min(90vw,360px);display:flex;align-items:center;justify-content:center}
+.cake{width:280px;height:250px;position:relative;animation:cakeFloat 3.6s ease-in-out infinite}
+.cake-plate{position:absolute;bottom:8px;left:2%;width:96%;height:26px;border-radius:50%;background:linear-gradient(#fff,#ffd9e8);box-shadow:0 9px 0 #ed91b4,0 15px 20px #9a557033}
+.cake-tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:20px 20px 16px 16px;border:3px solid #fff7fb;box-shadow:inset 0 -10px 0 #e56e98,0 6px 0 #ed91b4}
+.tier-bottom{bottom:28px;width:250px;height:80px;background:linear-gradient(#ffc5d8,#ff90b4)}
+.tier-middle{bottom:94px;width:205px;height:74px;background:linear-gradient(#ffe6ad,#ffcb71);opacity:0;transform:translate(-50%,45px);transition:opacity .7s,transform .8s}
+.tier-top{bottom:154px;width:160px;height:68px;background:linear-gradient(#fff0c3,#ffcf79);opacity:0;transform:translate(-50%,40px);transition:opacity .8s,transform .8s}
+.cake.ready .tier-middle{opacity:1;transform:translate(-50%,0)}
+.cake.ready .tier-top{opacity:1;transform:translate(-50%,0)}
+.cake-decoration{position:absolute;bottom:196px;left:50%;transform:translateX(-50%);font-size:23px;opacity:0;transition:opacity .8s}
+.cake.ready .cake-decoration{opacity:1}
+.candle-row{position:absolute;bottom:210px;left:50%;transform:translateX(-50%);z-index:3}
+.candle{width:14px;height:54px;border-radius:8px;background:repeating-linear-gradient(45deg,#fff 0 5px,#ff79a0 5px 10px);position:relative}
+.flame{position:absolute;top:-22px;left:50%;width:16px;height:24px;background:radial-gradient(circle at 40% 40%,#fff8aa,#ff9d27 65%,#ff5d35);border-radius:50% 50% 50% 0;transform:translateX(-50%) rotate(45deg);animation:flicker .5s infinite alternate}
+@keyframes cakeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.candle.off .flame{opacity:0}
+#countdown{font-size:clamp(3rem,12vw,6rem);font-weight:900;color:#ff5c8a;min-height:1.2em}
+.background-photos{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:1}
+.background-photos img{position:absolute;width:clamp(130px,25vw,245px);height:clamp(210px,48vh,390px);object-fit:cover;border:5px solid #fff;border-radius:24px;box-shadow:0 12px 35px #8c456533;filter:saturate(.95);opacity:.34;animation:photoFloat 13s ease-in-out infinite alternate}
+.background-photos img:nth-child(1){left:3%;top:7%;transform:rotate(-8deg);animation-delay:0s}
+.background-photos img:nth-child(2){right:3%;top:9%;height:clamp(170px,40vh,320px);transform:rotate(8deg);animation-delay:-4s}
+.background-photos img:nth-child(3){left:8%;bottom:4%;height:clamp(170px,38vh,310px);transform:rotate(5deg);animation-delay:-8s}
+.background-photos img:nth-child(4){right:8%;bottom:2%;height:clamp(180px,42vh,340px);transform:rotate(-6deg);animation-delay:-2s}
+@keyframes photoFloat{0%{translate:0 18px;rotate:-2deg;scale:.96}50%{translate:0 -20px;scale:1.03}100%{translate:0 8px;rotate:2deg;scale:1}}
+.confetti{position:fixed;top:-20px;width:9px;height:12px;z-index:30;pointer-events:none;animation:fall 3.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+.solo-photo{max-width:390px;margin:22px auto;position:relative}
+.solo-photo img{width:100%;height:clamp(300px,68vw,470px);object-fit:cover;object-position:center 23%;border-radius:26px;box-shadow:0 14px 36px #8c456533;border:5px solid #fff}
+.cute-sticker{width:112px;max-width:28vw;object-fit:contain;position:relative;animation:stickerBob 3.2s ease-in-out infinite;filter:drop-shadow(0 5px 8px #75405b22)}
+.sticker-welcome{margin:-6px auto 6px;display:block}
+.sticker-letter{display:block;margin:10px auto 0}
+.sticker-cake{position:absolute;bottom:12px;right:12px;width:95px;z-index:4}
+#cakePage .card{background:#fffdf9dd;backdrop-filter:blur(1px);width:min(100%,680px)}
+
+.photo-gallery-bg{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.photo-rail{position:absolute;display:flex;flex-direction:column;gap:18px;width:clamp(135px,19vw,245px);top:5%;bottom:5%}
+.photo-rail img{width:100%;height:43%;min-height:175px;max-height:310px;object-fit:cover;object-position:center 28%;border:6px solid #fff;border-radius:24px;box-shadow:0 16px 34px #76435b55;opacity:1}
+.rail-left{left:1%;animation:railBob 7s ease-in-out infinite}
+.rail-right{right:1%;animation:railBob 8s ease-in-out infinite reverse}
+.rail-left img:first-child{transform:rotate(-6deg)}
+.rail-left img:nth-child(2){transform:rotate(5deg)}
+.rail-right img:first-child{transform:rotate(5deg)}
+.rail-right img:nth-child(2){transform:rotate(-6deg)}
+@keyframes railBob{0%,100%{translate:0 0}50%{translate:0 18px}}
+@keyframes stickerBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+
+@media(max-width:500px){.card{padding:20px 16px}.digits input{width:48px;height:56px}.photo-row{gap:8px}.photo-row img{height:220px}.note{padding:17px}.cake-wrap{height:280px}.photo-rail{width:110px;top:4%;bottom:4%}.photo-rail img{min-height:145px;height:40%;border-width:4px}.rail-left{left:-3%}.rail-right{right:-3%}.sticker-cake{width:76px;right:4px;bottom:5px}.cake-wrap{height:285px}.cake{transform:scale(.9)}}
+
+/* Cake page photo styling: vivid side rails, not faded background */
+#cakePage{background:linear-gradient(135deg,#ffd9e8 0%,#fce4ff 45%,#d9f5ff 100%)}
+#cakePage .photo-gallery-bg{z-index:1;overflow:hidden}
+#cakePage .photo-rail{width:clamp(150px,19vw,255px);top:3%;bottom:3%;gap:16px;justify-content:center}
+#cakePage .photo-rail img{height:46%;min-height:180px;max-height:320px;opacity:1;filter:saturate(1.3) contrast(1.06);border:7px solid #fff;box-shadow:0 16px 36px #63334d66}
+#cakePage .rail-left{left:1.5%}
+#cakePage .rail-right{right:1.5%}
+#cakePage .card{position:relative;z-index:3;width:min(100%,650px);background:#fffdf9f4;backdrop-filter:none;border:3px solid #fff;box-shadow:0 20px 60px #bd62944d}
+#cakePage .cake-wrap{z-index:2}
+#cakePage .sticker-cake{z-index:5}
+@media(max-width:650px){
+ #cakePage .photo-rail{width:100px;top:3%;bottom:3%;gap:10px}
+ #cakePage .photo-rail img{min-height:135px;height:43%;border-width:4px}
+ #cakePage .rail-left{left:-4%}
+ #cakePage .rail-right{right:-4%}
+ #cakePage .card{width:calc(100% - 48px);padding:16px 12px;background:#fffdf9f6}
+}
+
+</style>
+</head>
+<body>
+<button class="music-btn" id="musicToggle">♫ Music: Off</button>
+
+
+<section class="page active" id="lockPage">
+ <div class="card">
+  <div class="heart" style="top:8%;left:8%">♥</div><div class="heart" style="top:12%;right:10%;animation-delay:1s">♡</div>
+  <div style="font-size:3rem">🎀 🔐 🎀</div>
+  <h1>A little surprise<br>for Kashu!</h1>
+  <p class="sub">Enter our secret 4-digit code to unlock your birthday surprise 💌</p>
+  <div class="digits" aria-label="4 digit passcode">
+   <input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input maxlength="1" inputmode="numeric" aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input maxlength="1" inputmode="numeric" aria-label="Digit 4">
+  </div>
+  <button id="unlock">Unlock my surprise ✨</button><p id="unlockMsg"></p>
+ </div>
+</section>
+
+<section class="page" id="wrongPage">
+ <div class="card wrong-box">
+  <div class="girls"><span>👧🏻</span><span>👧🏽</span></div>
+  <h2>Oops! Wrong password 😝</h2>
+  <p>Our secret is hiding! Try again, birthday girl 💗</p>
+  <button id="tryAgain">Try again ✨</button>
+ </div>
+</section>
+
+<section class="page" id="welcomePage">
+ <div class="card">
+  <div style="font-size:2.4rem">🎂 💖 🎉</div>
+  <h1>Happy Birthday<br>Kashuuu!</h1>
+  <p class="sub">To my forever intermediate chaos partner and best buddy 🥹</p>
+  <div class="solo-photo"><img src="assets/kashifa-pink-dress.webp" alt="Kashifa in pink dress"></div>
+  <img class="cute-sticker sticker-welcome" src="assets/cute-cats.webp" alt="Cute cat friends sticker">
+  <p>December 2 • 21 years of being wonderful ✨</p>
+  <button class="next" data-next="letterPage">Open your letter 💌</button>
+ </div>
+</section>
+
+<section class="page" id="letterPage">
+ <div class="card">
+  <h2>To my dear Kashu 💗</h2>
+  <div class="note">Dear Kashu,
+
+Happy birthday dear. Even though we haven't met each other in the last 4 years, you are still my best buddy and friend. Yeah, in these 4 years, we have gone through a lot of things in our lives, but after crossing all the things, we are still here.
+
+Sometimes when you say you are in a bad phase, I feel like I want to be there by your side and tell you, “I am here,” while tapping on your shoulder—but I can't. I don't know what happened for you in these 4 years, but be happy and enjoy every moment of your life. We don't know what will happen next in our lives, so always keep smiling like how you used to smile in our intermediate. And don't forget, a stupid girl is there for you. Whenever you need me, just text me. I will be there for you.
+
+Yeah, I know I became a little emotional here, but I can't forget the days we spent with each other, the little fights, and the chaos that happened in our intermediate.
+
+So once again, happy birthday dear Kashuuu!
+
+<span class="sign">Lots of love from your friend,
+Pranathi 💕</span></div>
+  <img class="letter-photo" src="assets/friends-selfie.webp" alt="A photo of the two friends together">
+  <img class="cute-sticker sticker-letter" src="assets/cute-cats.webp" alt="Cute cat friends sticker">
+  <button class="next" data-next="cakePage">One more surprise 🎁</button>
+ </div>
+</section>
+
+<section class="page" id="cakePage">
+ <div class="photo-gallery-bg" aria-hidden="true">
+  <div class="photo-rail rail-left"><img src="assets/kashifa-pink-dress.webp"><img src="assets/kashifa-bench.webp"></div>
+  <div class="photo-rail rail-right"><img src="assets/kashifa-car-selfie.webp"><img src="assets/kashifa-childhood.webp"></div>
+ </div>
+ <div class="card">
+  <h2>Make a wish, Kashu! 🌟</h2>
+  <p>Ready? Let's blow out your candles...</p>
+  <div id="countdown">3</div>
+  <div class="cake-wrap">
+   <div class="cake" id="cake">
+    <div class="cake-plate"></div>
+    <div class="cake-tier tier-bottom"><span class="icing-drip"></span></div>
+    <div class="cake-tier tier-middle"></div>
+    <div class="cake-tier tier-top"></div>
+    <div class="cake-decoration">🍓 🍓 🍓</div>
+    <div class="candle-row"><div class="candle" id="candle"><div class="flame"></div></div></div>
+   </div>
+  </div>
+  <p id="cakeText">3... 2... 1... make a wish! 💫</p>
+  <button id="celebrate" style="display:none">Celebrate again 🎊</button>
+ </div>
+</section>
+<script>
+/* EDIT THE SECRET PASSWORD HERE (4 digits). Default: 1202 (Dec 2) */
+const SECRET_CODE = "1202";
+const pages = [...document.querySelectorAll(".page")];
+const digits = [...document.querySelectorAll(".digits input")];
+function showPage(id){pages.forEach(p=>p.classList.toggle("active",p.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+digits.forEach((input,i)=>{
+ input.addEventListener("input",()=>{input.value=input.value.replace(/\D/g,"").slice(0,1);if(input.value&&digits[i+1])digits[i+1].focus();});
+ input.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!input.value&&digits[i-1])digits[i-1].focus();if(e.key==="Enter")unlock();});
+});
+function unlock(){const code=digits.map(d=>d.value).join("");if(code===SECRET_CODE){showPage("welcomePage");confetti(70);}else{showPage("wrongPage");digits.forEach(d=>d.value="");}}
+document.getElementById("unlock").onclick=unlock;
+document.getElementById("tryAgain").onclick=()=>{showPage("lockPage");digits[0].focus();};
+document.querySelectorAll(".next").forEach(b=>b.onclick=()=>{showPage(b.dataset.next);if(b.dataset.next==="cakePage")startCake();});
+const musicBtn=document.getElementById("musicToggle");
+// Original synthesized birthday melody (not a commercial song recording).
+let musicOn=false, musicTimer=null, audioCtx=null, noteIndex=0;
+const birthdayMelody=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523];
+function playCuteTune(){
+ if(!musicOn)return;
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ const freq=birthdayMelody[noteIndex%birthdayMelody.length];noteIndex++;
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.32);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.34);
+ musicTimer=setTimeout(playCuteTune,360);
+}
+musicBtn.onclick=()=>{musicOn=!musicOn;if(musicOn){playCuteTune();musicBtn.textContent="♫ Music: On";}else{clearTimeout(musicTimer);musicBtn.textContent="♫ Music: Off";}};
+function confetti(n=90){for(let i=0;i<n;i++){const el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=["#ff77a8","#ffc857","#b8e0d2","#cdb4db","#fb6f92"][Math.floor(Math.random()*5)];el.style.animationDelay=Math.random()*1.2+"s";el.style.animationDuration=(2.4+Math.random()*2)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),5000);}}
+let cakeTimer;
+function startCake(){clearTimeout(cakeTimer);const count=document.getElementById("countdown"),cake=document.getElementById("cake"),candle=document.getElementById("candle"),text=document.getElementById("cakeText"),again=document.getElementById("celebrate");
+ cake.classList.remove("ready");candle.classList.remove("off");again.style.display="none";count.textContent="3";text.textContent="3... 2... 1... make a wish! 💫";
+ let value=3;cakeTimer=setInterval(()=>{value--;count.textContent=value>0?value:"💨";if(value===0){clearInterval(cakeTimer);candle.classList.add("off");cake.classList.add("ready");text.textContent="Candles out! Your wish is on its way 💖";confetti(110);again.style.display="inline-block";}},1000);
+}
+document.getElementById("celebrate").onclick=startCake;
+</script>
+</body></html>
